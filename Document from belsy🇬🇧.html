@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee4d6">
+<title>A Little Something for Maynard</title>
+<style>
+:root{--cream:#f7f0e7;--beige:#e9dccb;--tan:#c9ad91;--brown:#684832;--deep:#3d291f;--ink:#49372c;--white:#fffaf4;--line:#d9c7b2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}button{font:inherit;cursor:pointer}a{color:inherit}.serif{font-family:Georgia,serif}.sans{font-family:Arial,sans-serif}.script{font-family:'Segoe Script','Brush Script MT',cursive}
+.wrap{width:min(920px,92%);margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.19em;font:600 .68rem Arial,sans-serif;color:#92745b}.center{text-align:center}.muted{color:#8a7563}.section{padding:88px 0;position:relative}.section h2{font-size:clamp(2rem,6vw,3.5rem);line-height:1.12;margin:.4rem 0 1rem;color:var(--deep);font-weight:500}.section-intro{max-width:590px;margin:0 auto 35px;color:#806b59}
+#intro{min-height:100svh;display:grid;place-items:center;text-align:center;padding:36px 0;background:radial-gradient(ellipse at 50% 25%,#fffaf4 0,#eee2d2 70%)}.intro-card{max-width:650px;padding:clamp(25px,7vw,65px);border:1px solid #d9c8b5;border-radius:28px;background:#fffaf4c9;box-shadow:0 25px 80px #6c4c3015}.tiny-flower{font-size:1.7rem;color:#a27b5a}.intro-card h1{font-size:clamp(2.7rem,9vw,5.5rem);font-weight:500;line-height:1.03;margin:15px 0;color:var(--deep)}.intro-card p{font:1rem/1.8 Arial,sans-serif;max-width:470px;margin:20px auto 28px}.btn{border:0;border-radius:999px;padding:13px 24px;background:var(--brown);color:#fffaf4;box-shadow:0 8px 20px #68483222;transition:.2s}.btn:hover{transform:translateY(-2px);background:var(--deep)}.btn.secondary{background:transparent;color:var(--brown);border:1px solid var(--tan);box-shadow:none}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.musicbar{position:fixed;z-index:20;bottom:14px;left:50%;transform:translateX(-50%);width:min(430px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d8c6b2;border-radius:18px;background:#fffaf4ed;box-shadow:0 8px 35px #3d291f20;backdrop-filter:blur(12px)}.musicbar button{border:0;background:var(--brown);color:white;border-radius:50%;width:36px;height:36px}.track{min-width:0;flex:1;font: .78rem Arial,sans-serif}.track strong{display:block;color:var(--deep)}.track small{color:#8d7763}.progress{height:3px;background:#e1d2c1;border-radius:9px;margin-top:6px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--brown)}
+#story{background:#f1e7da}.timeline{max-width:620px;margin:auto;border-left:1px solid #c8ad91;padding-left:26px}.moment{position:relative;margin:0 0 28px;padding:18px 20px;background:#fffaf4;border:1px solid #e2d4c5;border-radius:16px}.moment:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#9b7655;left:-32px;top:25px}.moment h3{margin:0 0 4px;font-weight:500;color:var(--brown)}.moment p{margin:0;color:#76614f}.note{font:italic 1.05rem Georgia;color:#795b42}
+.letter-area{background:#e9ddce}.envelope{width:min(440px,100%);margin:30px auto 0;perspective:900px}.env{position:relative;height:250px;background:#d2b99d;border-radius:12px;box-shadow:0 18px 45px #60462d22;overflow:hidden;cursor:pointer}.env:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49.5%,#b99877 50%),linear-gradient(220deg,transparent 49.5%,#c5a584 50%);clip-path:polygon(0 0,100% 0,50% 67%)}.env:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:60%;background:#dec9b1;clip-path:polygon(0 100%,50% 0,100% 100%)}.seal{position:absolute;z-index:2;left:50%;top:53%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#815d43;color:#fff5e9;font-size:1.25rem}.letter{display:none;max-width:680px;margin:25px auto 0;padding:clamp(24px,6vw,48px);background:#fffaf2;border:1px solid #e1d0bc;border-radius:5px;box-shadow:0 15px 45px #5b41241a;color:#513d2e}.letter.open{display:block;animation:rise .8s ease both}.letter p{font:1.2rem/1.9 'Segoe Script','Brush Script MT',cursive;white-space:pre-wrap}.type-cursor{display:inline-block;width:2px;height:1.1em;background:#795b42;vertical-align:middle;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.compliments{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:720px;margin:auto}.compliment{min-height:135px;border:1px solid #dfcdb9;background:#fffaf4;border-radius:18px;padding:20px;text-align:left;color:var(--brown);transition:.25s}.compliment:hover{transform:translateY(-4px);box-shadow:0 12px 30px #68483215}.compliment span{display:block;font-size:1.6rem;margin-bottom:8px}.compliment small{font: .7rem Arial,sans-serif;color:#a08468;text-transform:uppercase;letter-spacing:.1em}.compliment strong{font-weight:500}.compliment .hidden{display:none;margin-top:8px;font-size:1.02rem}.compliment.revealed .hidden{display:block;animation:rise .35s ease}
+.vows{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.vow{background:#fffaf4;border:1px solid #e2d1bf;border-radius:16px;padding:20px 13px;text-align:center}.vow b{display:block;color:#a27d5c;font-size:1.4rem;font-weight:400}.vow p{font-size:.93rem;margin:9px 0 0}
+.future{background:#f0e5d8}.future-card{max-width:680px;margin:auto;background:#fffaf4;border:1px solid #e1d0bc;border-radius:24px;padding:clamp(25px,6vw,48px);text-align:center}.future-card p{font-size:1.12rem}.map-card{max-width:760px;margin:auto;background:#fffaf4;border:1px solid #dfcdb9;border-radius:22px;padding:22px;overflow:hidden}.route{display:flex;align-items:center;gap:10px;margin:25px 0}.pin{width:13px;height:13px;border-radius:50%;background:#8a6142;box-shadow:0 0 0 6px #eadbca}.route-line{height:2px;flex:1;background:repeating-linear-gradient(90deg,#a78361 0 7px,transparent 7px 13px);position:relative}.route-line:after{content:"♡";position:absolute;left:50%;top:-17px;color:#986e4c}.distance{font-size:clamp(2.7rem,10vw,5rem);line-height:1;color:var(--brown);margin:20px 0 5px}.mapframe{width:100%;height:280px;border:0;border-radius:14px;margin-top:18px}.quote{font-size:clamp(1.3rem,4vw,2rem);font-style:italic;color:var(--deep);max-width:600px;margin:25px auto 5px}
+.final{background:linear-gradient(180deg,#e9ddce,#f7f0e7)}.proposal{max-width:690px;margin:auto;text-align:center;padding:clamp(25px,6vw,55px);background:#fffaf4;border:1px solid #ddc9b3;border-radius:26px}.proposal h2{font-size:clamp(2.3rem,7vw,4rem)}.proposal p{font-size:1.08rem}.answer-form{max-width:460px;margin:25px auto 0;text-align:left}.answer-form label{display:block;font: .78rem Arial,sans-serif;color:#795f49;margin:13px 0 6px}.answer-form input,.answer-form textarea{width:100%;border:1px solid #d9c7b2;border-radius:12px;background:#fffdf9;padding:12px;color:var(--deep);font:1rem Arial,sans-serif}.answer-buttons{display:flex;gap:12px;justify-content:center;margin:20px 0}.answer-buttons button{min-width:110px}.response{display:none;margin-top:20px;padding:18px;border-radius:14px;background:#f0e5d8;text-align:center}.response.show{display:block}.footer{padding:35px 0 105px;text-align:center;color:#927a64;font-size:.8rem}.coming{border:1px dashed #c5a98b;border-radius:16px;padding:18px;margin-top:22px;color:#8b7057}.spark{position:fixed;z-index:2;pointer-events:none;color:#a78361;animation:float 5s ease-in-out infinite;opacity:.45}@keyframes float{50%{transform:translateY(-13px) rotate(12deg)}}
+@media(max-width:650px){.section{padding:68px 0}.compliments{grid-template-columns:1fr 1fr}.vows{grid-template-columns:1fr 1fr}.vow:last-child{grid-column:span 2}.env{height:210px}.mapframe{height:240px}}
+@media(max-width:390px){.compliments{grid-template-columns:1fr}.answer-buttons{flex-direction:column}.answer-buttons button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+ <div class="intro-card">
+  <div class="tiny-flower">✿</div><div class="eyebrow">a little something, just for you</div>
+  <h1>Hi baby.</h1>
+  <p>So like I made this site for you, I'm not gonna say what's it about but like... just get in and see for yourself 💁🏽‍♂️</p>
+  <div class="actions"><button class="btn secondary" id="introPlay">♫ Play our song</button><button class="btn" id="enter">Enter ♡</button></div>
+  <p class="muted" style="font-size:.75rem;margin-bottom:0">Made with a little extra thought, for Maynard.</p>
+ </div>
+</div>
+
+<audio id="song" src="shot-for-me.mp3" preload="none"></audio>
+<div class="musicbar" aria-label="Music player">
+ <button id="play" aria-label="Play or pause">▶</button><div class="track"><strong>Shot for Me</strong><small>Drake · a song you love</small><div class="progress"><span id="progress"></span></div></div><button id="mute" aria-label="Mute" style="width:30px;height:30px;background:#c6aa8d">♪</button>
+</div>
+
+<main id="main" hidden>
+<section class="section center" id="begin">
+ <div class="wrap"><div class="eyebrow">first things first</div><h2>For my Maynard 🤎</h2><p class="section-intro">I don't have a grand explanation for how this started. I just know I'm glad I said something.</p>
+ <div class="note">“Compliments, compliments to you my baby are what I'll say to you till I no longer have a voice.”</div></div>
+</section>
+<section class="section" id="story"><div class="wrap center"><div class="eyebrow">chapter one · the beginning</div><h2>Look at us, then.</h2><p class="section-intro">It started with a message, a compliment, and two people who kept finding things to talk about.</p></div>
+ <div class="timeline">
+  <article class="moment"><h3>The first hello</h3><p>One little decision to approach you. Funny how something that small can become something you look forward to.</p></article>
+  <article class="moment"><h3>The compliments</h3><p>I said what I thought, and you made it clear I wasn't the only one enjoying the conversation. 😭</p></article>
+  <article class="moment"><h3>Somewhere along the way</h3><p>The random updates, the teasing, the calls, the “baby??” messages. I started looking forward to the little things.</p></article>
+  <article class="moment"><h3>Still getting to know you</h3><p>We're not going to pretend we've figured each other out already. That's part of what makes this exciting.</p></article>
+ </div>
+</section>
+<section class="section letter-area center" id="letter"><div class="wrap"><div class="eyebrow">something i wanted you to read</div><h2>A letter for you.</h2><p class="section-intro">There's a little envelope here with your name on it.</p>
+ <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter"><div class="env"><div class="seal">♡</div></div></div>
+ <div class="letter" id="letterPaper"><div class="eyebrow">to my Maynard</div><p id="typed"></p></div>
+</div></section>
+<section class="section" id="compliments"><div class="wrap center"><div class="eyebrow">little things i notice</div><h2>Compliments, obviously.</h2><p class="section-intro">Tap a card, baby. I have a few things to say. Don't act surprised. 😭</p>
+ <div class="compliments">
+  <button class="compliment"><span>♡</span><small>one thing</small><strong>The way you make me feel</strong><div class="hidden">You bring out this lighter, playful side of me. My inner child gets to come outside around you, and I genuinely love that.</div></button>
+  <button class="compliment"><span>✿</span><small>another thing</small><strong>Your little updates</strong><div class="hidden">I like hearing the small details of your day. Even the random ones. Especially the random ones, actually.</div></button>
+  <button class="compliment"><span>☁</span><small>also...</small><strong>Your sense of humour</strong><div class="hidden">The way we can turn a normal conversation into a whole situation has me finished. 😭</div></button>
+  <button class="compliment"><span>♡</span><small>and this</small><strong>Your voice and presence</strong><div class="hidden">There's something comforting about hearing from you. You have a way of making an ordinary moment feel a little less ordinary.</div></button>
+  <button class="compliment"><span>✧</span><small>one more</small><strong>Your way with words</strong><div class="hidden">The language switching, the expressions, the way you say things. I love that you sound like you.</div></button>
+  <button class="compliment"><span>🤎</span><small>last one for now</small><strong>Simply being you</strong><div class="hidden">I'm still learning all the little things that make you who you are. I hope I get the chance to keep discovering them.</div></button>
+ </div></div>
+</section>
+<section class="section" id="vows" style="background:#eee3d6"><div class="wrap center"><div class="eyebrow">not empty promises</div><h2>A few things I mean.</h2><p class="section-intro">Not promises that life will always be perfect. Just the kind of effort I want to bring.</p>
+ <div class="vows">
+  <div class="vow"><b>01</b><p>I'll communicate honestly, even when a conversation isn't easy.</p></div>
+  <div class="vow"><b>02</b><p>I'll make room for laughter and never take our playful side for granted.</p></div>
+  <div class="vow"><b>03</b><p>I'll respect your individuality, boundaries and ambitions.</p></div>
+  <div class="vow"><b>04</b><p>I'll make an effort, even when distance makes things inconvenient.</p></div>
+  <div class="vow"><b>05</b><p>I'll choose kindness, honesty and genuine affection over empty words.</p></div>
+ </div></div>
+</section>
+<section class="section future" id="future"><div class="wrap"><div class="future-card"><div class="eyebrow">if we get the chance</div><h2>A little room for what comes next.</h2><p>I hope we get to make memories that aren't just messages on a screen. The ordinary things too: laughing at something silly, learning each other's habits, showing up, having proper conversations, and finding out what this could become.</p><p class="note">No rushing the story. Just being intentional about it. 🤎</p></div></div></section>
+<section class="section" id="distance"><div class="wrap center"><div class="eyebrow">a little distance between us</div><h2>White River to Soshanguve.</h2><p class="section-intro">Different places for now. Doesn't mean the effort has to be far away.</p>
+ <div class="map-card"><div class="route"><span class="pin"></span><span class="sans" style="font-size:.8rem">White River</span><span class="route-line"></span><span class="sans" style="font-size:.8rem">Soshanguve</span><span class="pin"></span></div>
+ <div class="eyebrow">the road between these two places</div><div class="distance" id="distanceNumber">— km</div><p class="muted sans" style="font-size:.75rem">Driving distance varies by route. Open the live route for the current estimate.</p>
+ <p class="quote">“Every kilometer here, I'm willing to walk it for my baby.”</p>
+ <iframe class="mapframe" title="Google Maps directions from White River to Soshanguve" loading="lazy" src="https://www.google.com/maps?output=embed&saddr=White+River,+Mpumalanga&daddr=Soshanguve,+Gauteng"></iframe>
+ <p><a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=White+River,+Mpumalanga&destination=Soshanguve,+Gauteng&travelmode=driving" target="_blank" rel="noopener">See the route on Google Maps ↗</a></p>
+ </div></div>
+</section>
+<section class="section final" id="question"><div class="wrap"><div class="proposal"><div class="eyebrow">and now, the question</div><h2>Seida, my love...</h2><p>I think we are a good compatible thing and such a beautiful thing doesn't only need a “you are my man, you're my wife” but rather a well thought decision that you do actually want a relationship or not.</p><p>So with that being said, Seida my love, will you be mine?</p>
+ <form class="answer-form" id="answerForm" action="https://formspree.io/f/xdabjvwn" method="POST">
+  <input type="hidden" name="_subject" value="Maynard answered the question 🤎"><input type="hidden" name="website" value="A Little Something for Maynard">
+  <label for="herName">Your name</label><input id="herName" name="name" value="Seida" required>
+  <label for="herMessage">Anything you'd like to say? (optional)</label><textarea id="herMessage" name="message" rows="3" placeholder="You can leave me a little message..."></textarea>
+  <input type="hidden" name="answer" id="answerValue" value="">
+  <div class="answer-buttons"><button type="button" class="btn" id="yesBtn">YES 🤎</button><button type="button" class="btn secondary" id="noBtn">NO</button></div>
+  <div class="response" id="response" aria-live="polite"></div>
+ </form>
+ </div></div></section>
+<div class="footer">Made with thought, a little courage, and lots of affection. <span>♡</span><br>For Maynard.</div>
+</main>
+<script>
+const song=document.getElementById('song'),play=document.getElementById('play'),progress=document.getElementById('progress'),mute=document.getElementById('mute');
+function toggle(){if(song.paused){song.play().then(()=>{play.textContent='Ⅱ'}).catch(()=>{alert('Add shot-for-me.mp3 to this folder, then press play again.')})}else{song.pause();play.textContent='▶'}}
+play.onclick=toggle;document.getElementById('introPlay').onclick=()=>{if(!song.src.endsWith('shot-for-me.mp3'))return;toggle()};
+mute.onclick=()=>{song.muted=!song.muted;mute.textContent=song.muted?'×':'♪'};
+song.ontimeupdate=()=>{if(song.duration)progress.style.width=(song.currentTime/song.duration*100)+'%'};
+song.onended=()=>play.textContent='▶';
+document.getElementById('enter').onclick=()=>{document.getElementById('main').hidden=false;document.getElementById('begin').scrollIntoView({behavior:'smooth'});};
+const letterText=`Hi baby,
+
+I wanted to make something for you because sometimes a normal message doesn't quite feel like enough.
+
+It's still funny to me how this started. One compliment, one conversation, and then somehow I found myself looking forward to your messages, your little updates, our calls, and the random things we end up talking about.
+
+I like how you make me feel. You bring out my inner child, and I don't think you realise how much I appreciate that. Around you, I get to be playful, dramatic, silly and just enjoy the moment. I like that version of me.
+
+I also want to be honest: we're still getting to know each other. There's plenty I haven't learned about you yet, and I don't want to act like I already know your whole story. I want to listen, learn, laugh with you, and discover those little things over time.
+
+And yes, compliments, compliments to you my baby are what I'll say to you till I no longer have a voice. 😭
+
+Whatever your answer is at the end, I hope you know this was made with genuine care. You deserve a question that's asked thoughtfully, and the space to answer it honestly.
+
+With affection,
+your favourite young adult (don't argue with me 😭)`;
+let typed=false;
+function openLetter(){if(typed)return;typed=true;document.getElementById('letterPaper').classList.add('open');const el=document.getElementById('typed');let i=0;const cursor=document.createElement('span');cursor.className='type-cursor';el.append(cursor);function tick(){if(i<letterText.length){cursor.before(document.createTextNode(letterText[i++]));setTimeout(tick,26)}else cursor.remove()}tick()}
+document.getElementById('envelope').onclick=openLetter;document.getElementById('envelope').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}};
+document.querySelectorAll('.compliment').forEach(card=>card.onclick=()=>card.classList.toggle('revealed'));
+const distanceEl=document.getElementById('distanceNumber');
+const R=6371,rad=x=>x*Math.PI/180;const a={lat:-25.3333,lon:31.0167},b={lat:-25.5369,lon:28.1006};const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;const km=Math.round(2*R*Math.asin(Math.sqrt(h)));distanceEl.textContent='≈ '+km.toLocaleString()+' km';distanceEl.title='Approximate straight-line distance; road distance is longer.';
+const form=document.getElementById('answerForm'),response=document.getElementById('response'),answer=document.getElementById('answerValue');
+async function submitAnswer(value){answer.value=value;const data=new FormData(form);response.className='response show';response.textContent='Sending your answer…';document.getElementById('yesBtn').disabled=true;document.getElementById('noBtn').disabled=true;try{const res=await fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('Submission failed');response.textContent=value==='YES'?'YOU SAID YES?! 😭🤎 I have a little celebration waiting for you. Thank you for choosing to give this a chance.':'Thank you for being honest with me. Your answer is respected, always. 🤎';if(value==='YES'){for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.textContent=['♡','✿','✧'][i%3];s.style.left=Math.random()*95+'vw';s.style.top=Math.random()*85+'vh';document.body.append(s);setTimeout(()=>s.remove(),5000)}}}catch(e){response.textContent='Your answer could not be sent just now. Please try again, or message me directly so I know what you chose.';document.getElementById('yesBtn').disabled=false;document.getElementById('noBtn').disabled=false}}
+document.getElementById('yesBtn').onclick=()=>submitAnswer('YES');document.getElementById('noBtn').onclick=()=>submitAnswer('NO');
+</script>
+</body></html>
